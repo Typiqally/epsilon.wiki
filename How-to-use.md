@@ -1,15 +1,10 @@
 ## Development
 
-### 1. Cloning
+### 1. Download
 
-First of all, clone the project using the following command: `git clone https://github.com/Typiqally/epsilon.git`
+First of all, Download the latest release for your operating system 
 
-![GitHub cloning](https://i.imgur.com/wVNiZsk.png)
-
-### 2. Duplicate environment file
-
-In the project root directory, duplicate the file called `appsettings.example.json` and rename it to `appsettings.json`.
-This file contains all the necessary settings for the application to work.
+[Releases](https://github.com/Typiqally/epsilon/releases)
 
 ### 3. Canvas access token
 
@@ -30,9 +25,10 @@ Paste this identifier in the `appsettings.json` file, under the `Canvas.CourseId
 
 ### 5. Run the application
 
-To run the application, execute the following command: `dotnet run`.
-This will create an index of all your KPI's and output them in the desired format.
+To run the application, just execute the `Epsilon.Cli.exe` file
 
-## License
+### 6. Export your KPIs
 
-Epsilon is licensed under the terms of GPL v3. See [LICENSE](LICENSE) for details.
+To export your KPIs, you need to execute the `Epsilon.Cli.exe` file within a command prompt. 
+`.\Epsilon.Cli.exe --Export:Format CSV`. At the moment we only support CSV files 
+
