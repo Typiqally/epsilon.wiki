@@ -25,7 +25,8 @@ Paste this identifier in the `appsettings.json` file, under the `Canvas.CourseId
 
 ### 5. Run the application
 
-To run the application, just execute the `Epsilon.Cli.exe` file
+To run the application,you need to execute the `Epsilon.Cli.exe` file within a command prompt. 
+`.\Epsilon.Cli.exe`
 
 ### 6. Export your KPIs
 
