@@ -1,0 +1,34 @@
+## Development
+
+### 1. Cloning
+
+First of all, clone the project using the following command: `git clone https://github.com/Typiqally/epsilon.git`
+
+![GitHub cloning](https://i.imgur.com/wVNiZsk.png)
+
+### 2. Duplicate environment file
+
+In the project root directory, duplicate the file called `appsettings.example.json` and rename it to `appsettings.json`.
+This file contains all the necessary settings for the application to work.
+
+### 3. Canvas access token
+
+Go to [https://fhict.instructure.com/profile/settings](https://fhict.instructure.com/profile/settings), navigate to "Approved Integrations" and generate a new access token.
+
+![Canvas access token generation](https://i.imgur.com/0ukmuMF.png)
+
+After that, copy the access token and paste it in the `appsettings.json` file, under the `Canvas.AccessToken` setting.
+
+### 4. Personal course ID
+
+First, navigate to your personal course in Canvas. The identifier of your personal course can be found in the URL.
+For example, `https://fhict.instructure.com/courses/00001`, in this case `00001` is your personal course identifier.
+
+![Canvas personal identifier URL](https://i.imgur.com/BkjDNtB.png)
+
+Paste this identifier in the `appsettings.json` file, under the `Canvas.CourseId` setting.
+
+### 5. Run the application
+
+To run the application, execute the following command: `dotnet run`.
+This will create an index of all your KPI's and output them in the desired format.
