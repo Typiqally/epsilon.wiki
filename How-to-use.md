@@ -31,5 +31,5 @@ To run the application,you need to execute the `Epsilon.Cli.exe` file within a c
 ### 6. Export your KPIs
 
 To export your KPIs, you need to execute the `Epsilon.Cli.exe` file within a command prompt. 
-`.\Epsilon.Cli.exe --Export:Format CSV`. At the moment we only support CSV files 
+`.\Epsilon.Cli.exe --Export:Formats:0 CSV`. At the moment we only support CSV files 
 
