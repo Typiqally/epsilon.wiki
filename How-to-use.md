@@ -33,7 +33,7 @@ Paste this identifier in the `appsettings.json` file, under the `Canvas.CourseId
 Currently, Epsilon is limited to command line interface (CLI) only.
 However, in the future, we want to create a user-friendly web interface to do most of the work for you!
 To export your learning outcomes, you must execute the `Epsilon.Cli`, executable within a command prompt.
-This executable can be found in the ZIP archive downloaded from earlier. 
+This executable can be found in the ZIP archive downloaded from earlier.
 
 ### 3.1 Windows
 
@@ -53,6 +53,5 @@ chmod +x Epsilon.Cli
 After which, the executable can be run like any other executable:
 
 ```
-.\Epsilon.Cli --export:formats:0 console --export:formats:1 csv
+./Epsilon.Cli --export:formats:0 console --export:formats:1 csv
 ```
-
