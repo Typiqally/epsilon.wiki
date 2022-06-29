@@ -38,7 +38,7 @@ This executable can be found in the ZIP archive downloaded from earlier.
 ### 3.1 Windows
 
 ```
-.\Epsilon.Cli.exe --export:formats:0 console --export:formats:1 csv
+.\Epsilon.Cli.exe --formats csv,console
 ```
 
 ### 3.2 macOS and Linux
@@ -53,5 +53,5 @@ chmod +x Epsilon.Cli
 After which, the executable can be run like any other executable:
 
 ```
-./Epsilon.Cli --export:formats:0 console --export:formats:1 csv
+./Epsilon.Cli --formats csv,console
 ```
