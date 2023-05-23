@@ -12,3 +12,9 @@ To aid in these efforts, this application will gather all your mastered/proven [
 
 ## Contribute to Epsilon
 [Contributing to development](https://github.com/Typiqally/epsilon/wiki/Contributing-to-development)
+
+## How to use the application
+[How to use](https://github.com/Typiqally/epsilon/wiki/How-to-use)
+
+## Tutorials
+[Creating a new CompetenceComponent](https://github.com/Typiqally/epsilon/wiki/)
