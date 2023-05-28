@@ -27,7 +27,7 @@ public record PersonaPage(
 The **PersonaPage** data model, on the other hand, only includes a string representing the HTML content of the persona.
 
 # Make your data model implement the ICompetenceWordComponent interface
-To meet the required export format transformations, your data model needs to implement the **ICompetenceWordComponent** interface. Additionally, don't forget to assign the **[CompetenceComponentName("")]** attribute to your component with the desired name. Here's an example of how the **PersonaPage** data model accomplishes this:
+To meet the required export format transformations, your data model needs to implement the **ICompetenceWordComponent** interface. Additionally, don't forget to assign the **[CompetenceComponentName("")]** attribute to your component with the desired name for the component. Here's an example of how the **PersonaPage** data model accomplishes this:
 
 ## **Epsilon.Abstractions\Component\PersonaPage.cs**
 ```csharp
