@@ -50,3 +50,26 @@ public record PersonaPage(string PersonaHtml) : ICompetenceWordComponent
     }
 }
 ``` 
+
+## 3. Creating the component fetcher class
+To retrieve the data the component needs to create the data model, the component fetcher class needs to be implemented by inheriting the **CompetenceComponentFetcher** class with specified data model created earlier. An example of this can be found below:
+
+```csharp
+public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPage> { }
+```
+
+The fetcher class can now override the Fetchmake use of all the services within Epsilon to retrieve the required data. An example of the override can be found below:
+
+```csharp
+public override async Task<PersonaPage> Fetch()
+{
+    var courseId = _canvasSettings.CourseId;
+    var personaHtml = await _pageHttpService.GetPageByName(courseId, "front_page");
+
+    var updatedPersonaHtml = await GetPersonaHtmlDocument(personaHtml);
+
+    var personaPage = new PersonaPage(updatedPersonaHtml.Text);
+
+    return personaPage;
+}
+```
