@@ -8,7 +8,7 @@ This page provides a walkthrough of the process for creating a new CompetenceCom
 ## 1. Establishing a data model
 Components are essentially data models that encapsulate all the necessary information to represent a specific component on the frontend. Here are two examples of data models:
 
-### **CompetenceProfile.cs**
+### **Epsilon.Abstractions\Component\CompetenceProfile.cs**
 ```csharp
 public record CompetenceProfile(                                                 
    IHboIDomain HboIDomain,                                                       
@@ -19,7 +19,7 @@ public record CompetenceProfile(
 ``` 
 The **CompetenceProfile** data model includes an **IHboDomain** representing the domain, along with corresponding **ProfessionalTask** and **ProfessionalSkill** outcomes based on a term.
 
-### **PersonaPage.cs**
+### **Epsilon.Abstractions\Component\PersonaPage.cs**
 ```csharp
 public record PersonaPage(
     string PersonaHtml
@@ -30,6 +30,7 @@ The **PersonaPage** data model, on the other hand, only includes a string repres
 ## 2. Make your data model implement the ICompetenceWordComponent interface
 To meet the required export format transformations, your data model needs to implement the **ICompetenceWordComponent** interface. Additionally, don't forget to assign the **[CompetenceComponentName("")]** attribute to your component with the desired name. Here's an example of how the **PersonaPage** data model accomplishes this:
 
+### **Epsilon.Abstractions\Component\PersonaPage.cs**
 ```csharp
 [CompetenceComponentName("persona")]
 public record PersonaPage(string PersonaHtml) : ICompetenceWordComponent
@@ -55,6 +56,7 @@ public record PersonaPage(string PersonaHtml) : ICompetenceWordComponent
 ## 3. Creating the component fetcher class
 To retrieve the necessary data for the component's data model, you need to create a component fetcher class by inheriting the **CompetenceComponentFetcher** class with the specified data model created earlier. Here's an example:
 
+### **Epsilon\Component\PersonaPageComponentFetcher.cs**
 ```csharp
 public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPage> { }
 ```
