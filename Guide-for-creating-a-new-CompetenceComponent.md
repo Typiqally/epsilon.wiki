@@ -64,15 +64,33 @@ public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPag
 The fetcher class can now override the **Fetch** method to make use of all the services within Epsilon to retrieve the required data. Here's an example override:
 
 ```csharp
-public override async Task<PersonaPage> Fetch()
+public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPage>
 {
-    var courseId = _canvasSettings.CourseId;
-    var personaHtml = await _pageHttpService.GetPageByName(courseId, "front_page");
+    private readonly IPageHttpService _pageHttpService;
+    private readonly IFileHttpService _fileHttpService;
+    private readonly CanvasSettings _canvasSettings;
 
-    var updatedPersonaHtml = await GetPersonaHtmlDocument(personaHtml);
+    public PersonaPageComponentFetcher(
+        IPageHttpService pageHttpService,
+        IFileHttpService fileHttpService,
+        IOptions<CanvasSettings> canvasSettings
+    )
+    {
+        _pageHttpService = pageHttpService;
+        _fileHttpService = fileHttpService;
+        _canvasSettings = canvasSettings.Value;
+    }
 
-    var personaPage = new PersonaPage(updatedPersonaHtml.Text);
+    public override async Task<PersonaPage> Fetch()
+    {
+        var courseId = _canvasSettings.CourseId;
+        var personaHtml = await _pageHttpService.GetPageByName(courseId, "front_page");
 
-    return personaPage;
+        var updatedPersonaHtml = await GetPersonaHtmlDocument(personaHtml);
+
+        var personaPage = new PersonaPage(updatedPersonaHtml.Text);
+
+        return personaPage;
+    }
 }
 ```
