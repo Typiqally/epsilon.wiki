@@ -5,10 +5,12 @@ Each component in the application has its own distinct set of data models and fe
 This page provides a walkthrough of the process for creating a new CompetenceComponent, enabling you to create your own component.
 
 # Establishing a data model
-Components are essentially data models that encapsulate all the necessary information to represent a specific component on the frontend. Here are two examples of data models:
+Components are essentially data models that encapsulate all the necessary information to represent a specific component on the frontend. They require the **[CompetenceComponentName("")]** attribute to your component with the desired name for the component. This is used by the backend for retrieving wished components by name. 
 
-## **Epsilon.Abstractions\Component\CompetenceProfile.cs**
+Below are two examples of what data models can contain:
+<br>
 ```csharp
+[CompetenceComponentName("competence_profile")]
 public record CompetenceProfile(                                                 
    IHboIDomain HboIDomain,                                                       
    IEnumerable<ProfessionalTaskResult> ProfessionalTaskOutcomes,                  
@@ -16,20 +18,21 @@ public record CompetenceProfile(
    IEnumerable<EnrollmentTerm> Terms                                             
 );
 ``` 
-The **CompetenceProfile** data model includes an **IHboDomain** representing the domain, along with corresponding **ProfessionalTask** and **ProfessionalSkill** outcomes based on a term.
+_Epsilon.Abstractions\Component\CompetenceProfile.cs_
+***
 
-## **Epsilon.Abstractions\Component\PersonaPage.cs**
 ```csharp
+[CompetenceComponentName("persona")]
 public record PersonaPage(
     string PersonaHtml
 );
 ``` 
-The **PersonaPage** data model, on the other hand, only includes a string representing the HTML content of the persona.
+_Epsilon.Abstractions\Component\PersonaPage.cs_
+***
 
-# Make your data model implement the ICompetenceWordComponent interface
-To meet the required export format transformations, your data model needs to implement the **ICompetenceWordComponent** interface. Additionally, don't forget to assign the **[CompetenceComponentName("")]** attribute to your component with the desired name for the component. Here's an example of how the **PersonaPage** data model accomplishes this:
+# Adding Word support
+To meet the required export format transformations, your data model needs to implement the **ICompetenceWordComponent** interface with a method that extends a Word document with the corresponding component itself. Here's an example of how the **PersonaPage** data model accomplishes this:
 
-## **Epsilon.Abstractions\Component\PersonaPage.cs**
 ```csharp
 [CompetenceComponentName("persona")]
 public record PersonaPage(string PersonaHtml) : ICompetenceWordComponent
@@ -51,16 +54,19 @@ public record PersonaPage(string PersonaHtml) : ICompetenceWordComponent
     }
 }
 ``` 
+_Epsilon.Abstractions\Component\PersonaPage.cs_
+***
 
 # Creating the component fetcher class
 To retrieve the necessary data for the component's data model, you need to create a component fetcher class by inheriting the **CompetenceComponentFetcher** class with the specified data model created earlier. Here's an example:
 
-## **Epsilon\Component\PersonaPageComponentFetcher.cs**
 ```csharp
 public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPage> { }
 ```
+_Epsilon\Component\PersonaPageComponentFetcher.cs_
+***
 
-The fetcher class can now override the **Fetch** method to make use of all the services within Epsilon to retrieve the required data. Here's an example override:
+The fetcher class can now override the **Fetch** method to make use of all the services within Epsilon to retrieve the required data. Here's an example:
 
 ```csharp
 public class PersonaPageComponentFetcher : CompetenceComponentFetcher<PersonaPage>
