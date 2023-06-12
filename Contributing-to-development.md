@@ -1,34 +1,45 @@
-## Development
+## Contributing
 
-### 1. Cloning
+So, you're a contributor who wishes to collaborate on one of the most upcoming projects at Fontys ICT and educational innovation. Well, you're at the right place to start your development journey. This guide will walk you through each step in setting up the development environment for Epsilon, and get you up and running as quick as possible.
 
-First of all, clone the project using the following command: `git clone https://github.com/Typiqally/epsilon.git`
+### Cloning
 
-![GitHub cloning](https://i.imgur.com/wVNiZsk.png)
+First step is cloning the repository, which can be done using the following command: `git clone https://github.com/Typiqally/epsilon.git`
 
-### 2. Duplicate environment file
+### Web API
 
-In the project root directory, duplicate the file called `appsettings.example.json` and rename it to `appsettings.json`.
-This file contains all the necessary settings for the application to work.
+The Web API serves as the core of Epsilon, handling the retrieval of essential data from Canvas while maintaining a secure connection to safeguard student data. To access the source code of the Web API project, you can navigate to the Epsilon.Host.WebApi directory.
 
-### 3. Canvas access token
+#### Application settings (configuration)
 
-Go to [https://fhict.instructure.com/profile/settings](https://fhict.instructure.com/profile/settings), navigate to "Approved Integrations" and generate a new access token.
+Duplicate the file called `appsettings.example.json` and rename it to `appsettings.json`. Most of the configuration is already done, however some things may need changing, which are named accordingly.
 
-![Canvas access token generation](https://i.imgur.com/0ukmuMF.png)
+- **Student ID**: Go to the following link: https://fhict.instructure.com/api/v1/users/self, the "id" value is your student ID.
+- **Course ID**: Navigate to your personal course in Canvas, the identifier of your personal course can be found in the URL after `/courses/`.
+- **Access token**: Go to [https://fhict.instructure.com/profile/settings](https://fhict.instructure.com/profile/settings), navigate to "Approved Integrations" and generate a new access token.
 
-After that, copy the access token and paste it in the `appsettings.json` file, under the `Canvas.AccessToken` setting.
+#### Running the back-end
 
-### 4. Personal course ID
+To run the application, execute the following command in the _Epsilon.Host.WebApi_ directory: `dotnet run`. This will startup the Web API and serve a useful Swagger UI, which you can use to explore all of our endpoints: https://localhost:7084/swagger/index.html
 
-First, navigate to your personal course in Canvas. The identifier of your personal course can be found in the URL.
-For example, `https://fhict.instructure.com/courses/00001`, in this case `00001` is your personal course identifier.
+### Single-Page Application (SPA)
 
-![Canvas personal identifier URL](https://i.imgur.com/BkjDNtB.png)
+The Single-Page Application (SPA) plays a crucial role in providing our users with the exceptional user experience they deserve. It serves as the interface for all our styling and client-side code, which is presented directly in the browser. Acting as an interface on the Web API, it ensures seamless usability for our users. To efficiently manage our packages, we utilize [PNPM](https://pnpm.io/) as our preferred package manager. PNPM stands out due to its superior disk efficiency and speed compared to other existing package managers. The source code of the SPA can be found in the Epsilon.Host.Frontend directory.
 
-Paste this identifier in the `appsettings.json` file, under the `Canvas.CourseId` setting.
+#### Prerequisites
 
-### 5. Run the application
+1. [Node.js](https://nodejs.org/en)
+2. [PNPM](https://pnpm.io)
 
-To run the application, execute the following command: `dotnet run`.
-This will create an index of all your KPI's and output them in the desired format.
+> The easiest way to install PNPM is through the [Corepack](https://pnpm.io/installation#using-corepack), which is shipped together with Node.js
+
+#### Running the SPA
+
+1. Run `pnpm install`, to install the required dependencies
+2. Run `pnpm prestart`, to install SSL certificates for development
+3. Run `pnpm dev`, to start the project
+
+#### Regenerate API structure
+
+1. Run `pnpm modelGeneration`
+2. Make sure the base url is correct for development or production.
